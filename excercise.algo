@@ -1,0 +1,31 @@
+BEGIN
+  SET characterCount = 0
+  SET wordCount = 0
+  SET vowelCount = 0
+
+  PRINT "Enter a sentence ending with a period:"
+
+  REPEAT
+    READ character
+
+    IF character is not '.' THEN
+      INCREMENT characterCount
+
+      IF character is a vowel (a, e, i, o, u or A, E, I, O, U) THEN
+        INCREMENT vowelCount
+      END IF
+
+      IF character is a space THEN
+        INCREMENT wordCount
+      END IF
+    END IF
+
+  UNTIL character is '.'
+
+  // Count the last word (since last word is not followed by space)
+  INCREMENT wordCount
+
+  PRINT "Total characters (excluding period):", characterCount
+  PRINT "Total words:", wordCount
+  PRINT "Total vowels:", vowelCount
+END
